@@ -364,7 +364,7 @@ INFO: Done in 00M 29S
 INFO: Compressing output into 20261128175741_bloodhound.zip
 ```
 
-![[Screenshot 2026-11-28 at 18.26.55.png]]
+![BloodHound attack path](../screenshots/forest/01-bloodhound-path.png)
 `svc-alfresco` → (belongs to) → `Account Operators` group  (Account Operators has Generic All privilege on the Exchange Windows Permissions group. If I right click on the edge in Bloodhound, and select help, there’s an “Abuse Info” tab in the pop up that displays:) → (can add members to) → `Exchange Windows Permissions` group → (holds WriteDACL permissions on the domain object) → `HTB.LOCAL` domain.
 
 `svc-alfresco` belongs to the `Account Operators` group, which allows it to modify members of certain groups. Since the `Exchange Windows Permissions` group has `WriteDacl` permissions on the `HTB.LOCAL` domain object, an attacker can leverage the membership of `svc-alfresco` to join the group, then modify the domain ACL to grant themselves DCSync (Directory Replication) permissions, ultimately obtaining the hash of the Domain Admin `Administrator`.
@@ -415,7 +415,8 @@ The command completed successfully.
 ```
 Now we have `WriteDacl` permissions over the domain object and can modify the ACL to give yourself replication rights. Use Impacket's `dacledit.py`
 
-![[Screenshot 2026-11-28 at 18.45.52 1.png]]
+![Exchange Windows Permissions abuse](../screenshots/forest/02-exchange-group-abuse.png)
+
 #### Grant DCSync Privileges
 since `svc-alfresco` is in the `Account Operators` group and has `GenericAll` permission on the `Exchange Windows Permissions` group, you can directly create a new account, add it to the group, and then use the new account to perform the operation. The new account's token is clean and will definitely contain the group SID.
 ```bash
@@ -489,8 +490,5 @@ Mode                LastWriteTime         Length Name
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> cat "C:/Users/Administrator/Desktop/root.txt"
 57672520**********
 ```
-https://labs.hackthebox.com/achievement/machine/1189440/212
-
-
 
 
