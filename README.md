@@ -22,15 +22,11 @@ and remediation guidance.
 | Machine | Difficulty | Key techniques | Write-up |
 |---|---|---|---|
 | Forest | Easy | AS-REP Roasting, Account Operators abuse, DCSync | [writeups/01-forest.md](writeups/01-forest.md) |
-| Active | Easy | GPP password extraction, Kerberoasting | [writeups/02-active.md](writeups/02-active.md) |
-| Monteverde | Medium | Azure AD Connect credential extraction | [writeups/03-monteverde.md](writeups/03-monteverde.md) |
-| Support | Easy/Medium | Resource-Based Constrained Delegation (RBCD) | [writeups/04-support.md](writeups/04-support.md) |
-
-*(Remove a row until that write-up is actually finished and committed.)*
+| Active | Easy | GPP password extraction, Kerberoasting | In progress |
+| Monteverde | Medium | Azure AD Connect credential extraction | In progress |
+| Support | Easy/Medium | Resource-Based Constrained Delegation (RBCD) | In progress |
 
 ## Methodology
-
-Each write-up follows the same structure:
 
 1. **Enumeration** — host discovery, service enumeration, AD object enumeration
 2. **Foothold** — initial credential access or exploitation
